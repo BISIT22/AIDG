@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; color: #0f172a; margin: 24px; }
+        h1, h2 { color: #1d4ed8; }
+        .chart { margin-bottom: 28px; page-break-inside: avoid; }
+        .chart img { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; }
+        .insight { background: #eff6ff; padding: 12px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <h1>AI Dashboard Generator</h1>
+    <p><strong>Тип данных:</strong> {{ dataset_type }}</p>
+    <p><strong>Строк после очистки:</strong> {{ row_count }}</p>
+
+    {% if anomalies %}
+    <section class="chart">
+        <h2>Автоматически найденные аномалии</h2>
+        {% for anomaly in anomalies %}
+        <p class="insight"><strong>{{ anomaly.title }}:</strong> {{ anomaly.description }}</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if forecasts %}
+    <section class="chart">
+        <h2>Прогнозные сигналы</h2>
+        {% for forecast in forecasts %}
+        <p class="insight"><strong>{{ forecast.column }}:</strong> {{ forecast.summary }}</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% for chart in charts %}
+    <section class="chart">
+        <h2>{{ chart.blueprint.title }}</h2>
+        <img src="file:///{{ chart.image_path.as_posix() }}" alt="{{ chart.blueprint.title }}">
+        <p class="insight">{{ chart.blueprint.insight }}</p>
+    </section>
+    {% endfor %}
+</body>
+</html>

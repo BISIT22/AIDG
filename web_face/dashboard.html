@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dashboard Generator</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/web_face/static/theme.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <main class="max-w-7xl mx-auto px-6 py-10" x-data="dashboardApp()">
+        <h1 class="text-4xl font-bold mb-3">AI Dashboard Generator</h1>
+        <p class="text-slate-600 mb-8">Загрузите CSV или Excel, чтобы автоматически получить графики и PDF-отчёт.</p>
+
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+            <div id="dropzone" class="dropzone" @dragover.prevent @drop.prevent="handleDrop($event)">
+                <input type="file" class="hidden" x-ref="fileInput" @change="handleSelect($event)" accept=".csv,.xlsx,.xls">
+                <p class="text-lg font-medium">Перетащите файл сюда</p>
+                <p class="text-sm text-slate-500 mt-1">или</p>
+                <button class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-xl" @click="$refs.fileInput.click()">Выбрать файл</button>
+            </div>
+        </section>
+
+        <section class="mb-8">
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+                <template x-for="stage in stages" :key="stage.key">
+                    <div class="stage-card" :class="stage.status">
+                        <div class="font-semibold" x-text="stage.label"></div>
+                        <div class="text-xs mt-1" x-text="stage.message || stage.status"></div>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <section x-show="errorMessage" class="mb-6 bg-red-50 text-red-700 border border-red-200 rounded-xl p-4" x-text="errorMessage"></section>
+
+        <section x-show="charts.length" class="space-y-6">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-semibold">Превью графиков</h2>
+                <a :href="downloadUrl" x-show="downloadUrl" class="px-4 py-2 bg-emerald-600 text-white rounded-xl">Скачать PDF</a>
+            </div>
+            <div id="charts-gallery" class="grid grid-cols-1 xl:grid-cols-2 gap-6"></div>
+        </section>
+
+        <section x-show="anomalies.length" class="mt-10 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-2xl font-semibold mb-4">AI-радар аномалий</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <template x-for="item in anomalies" :key="item.title + item.column">
+                    <article class="border border-amber-200 bg-amber-50 rounded-xl p-4">
+                        <h3 class="font-semibold" x-text="item.title"></h3>
+                        <p class="text-sm text-slate-700 mt-2" x-text="item.description"></p>
+                        <p class="text-xs text-slate-500 mt-2">Серьёзность: <span x-text="item.severity"></span></p>
+                    </article>
+                </template>
+            </div>
+        </section>
+
+        <section x-show="forecasts.length" class="mt-10 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-2xl font-semibold mb-4">Прогнозный оракул</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <template x-for="forecast in forecasts" :key="forecast.column">
+                    <article class="border border-blue-200 bg-blue-50 rounded-xl p-4">
+                        <h3 class="font-semibold" x-text="forecast.column"></h3>
+                        <p class="text-sm text-slate-700 mt-2" x-text="forecast.summary"></p>
+                        <p class="text-xs text-slate-500 mt-2">Горизонт: <span x-text="forecast.horizon"></span> шагов</p>
+                    </article>
+                </template>
+            </div>
+        </section>
+
+        <section x-show="sessionId" class="mt-10 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-2xl font-semibold mb-4">Чат с данными</h2>
+            <div class="space-y-3 mb-4 max-h-96 overflow-auto">
+                <template x-for="message in chatMessages" :key="message.role + message.content + Math.random()">
+                    <div :class="message.role === 'user' ? 'chat-bubble user' : 'chat-bubble assistant'">
+                        <p x-text="message.content"></p>
+                    </div>
+                </template>
+            </div>
+            <div id="chat-chart" class="mb-4"></div>
+            <div class="flex gap-3">
+                <input x-model="chatQuestion" @keydown.enter="sendChatQuestion()" class="flex-1 border border-slate-300 rounded-xl px-4 py-3" placeholder="Например: покажи динамику выручки или среднее по расходам">
+                <button @click="sendChatQuestion()" class="px-4 py-3 bg-slate-900 text-white rounded-xl">Спросить</button>
+            </div>
+        </section>
+    </main>
+    <script src="/web_face/static/uploader.js"></script>
+    <script src="/web_face/static/preview.js"></script>
+</body>
+</html>

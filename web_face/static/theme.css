@@ -1,0 +1,48 @@
+.dropzone {
+    min-height: 220px;
+    border: 2px dashed #93c5fd;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+}
+
+.stage-card {
+    border-radius: 1rem;
+    border: 1px solid #cbd5e1;
+    padding: 1rem;
+    background: white;
+}
+
+.stage-card.active {
+    border-color: #2563eb;
+    background: #dbeafe;
+}
+
+.stage-card.done {
+    border-color: #059669;
+    background: #d1fae5;
+}
+
+.stage-card.failed {
+    border-color: #dc2626;
+    background: #fee2e2;
+}
+
+.chat-bubble {
+    max-width: 85%;
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+}
+
+.chat-bubble.user {
+    margin-left: auto;
+    background: #dbeafe;
+}
+
+.chat-bubble.assistant {
+    margin-right: auto;
+    background: #f1f5f9;
+}
