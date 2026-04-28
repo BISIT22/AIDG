@@ -102,9 +102,4 @@ GENERIC_AI_MODEL=vendor-model-name
 - `GET /api/admin/session/{session_id}` — инспекция полной сессии
 - `GET /api/admin/job/{job_id}` — инспекция job
 
-## Скриншоты
 
-Добавьте скриншоты интерфейса и PDF-отчёта после первого запуска:
-
-- `docs/screenshots/dashboard.png`
-- `docs/screenshots/report.png`
